@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span>ShopSphere</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#phones">Phones</a></li>
+            <li><a href="#laptops">Laptops</a></li>
+            <li><a href="#accessories">Accessories</a></li>   
+            <li class="mobile-orders-link" style="display: none;"><a href="#" id="mobile-orders-icon">My Orders</a></li>
+            <li class="mobile-auth-link" style="display: none;"><a href="#" id="mobile-auth-icon">Login</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="nav-search" id="nav-search-container">
+                <i class="fas fa-search" id="mobile-search-icon"></i>
+                <input type="text" id="nav-search-input" placeholder="Search products...">
+            </div>
+            <div class="orders-icon" id="orders-icon" style="display: none;" title="My Orders">
+                <i class="fas fa-box-open"></i>
+            </div>
+            <div class="cart-icon desktop-cart" id="desktop-cart-icon" title="Cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count nav-cart-count" style="display: none;">0</span>
+            </div>
+            <div class="user-icon" id="user-icon" title="Login">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <div class="badge"><i class="fas fa-meteor"></i> ShopSphere Exclusive</div>
+            <h1>The Ultimate<br><span class="gradient-text">Tech Experience</span></h1>
+            <p>Discover the latest flagship smartphones, laptops and premium accessories designed to elevate your everyday
+                digital life.</p>
+            <div class="hero-buttons">
+                <button class="cta-btn primary"
+                    onclick="document.getElementById('phones').scrollIntoView({behavior: 'smooth'})">Shop
+                    Smartphones</button>
+                <button class="cta-btn secondary"
+                    onclick="document.getElementById('accessories').scrollIntoView({behavior: 'smooth'})">View
+                    Accessories</button>
+                    <button class="cta-btn primary"
+                    onclick="document.getElementById('laptops').scrollIntoView({behavior: 'smooth'})">
+                    Laptops</button>
+            </div>
+        </div>
+        <div class="hero-image-wrapper">
+            <div class="blob-bg"></div>
+            <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?q=80&w=1000&auto=format&fit=crop"
+                alt="Premium Smartphone" class="floating-img">
+        </div>
+    </header>
+
+    <main>
+        <section id="phones" class="category-section">
+            <div class="section-header">
+                <h2>Flagship Smartphones</h2>
+                <div class="line"></div>
+            </div>
+            <div class="product-grid" id="phones-grid">
+                <!-- Phone products injected here -->
+            </div>
+        </section>
+
+        <section id="laptops" class="category-section">
+            <div class="section-header">
+                <h2>Laptops</h2>
+                <div class="line"></div>
+            </div>
+            <div class="product-grid" id="laptops-grid">
+                
+            </div>
+        </section>
+
+        <section id="accessories" class="category-section">
+            <div class="section-header">
+                <h2>Premium Accessories</h2>
+                <div class="line"></div>
+            </div>
+            <div class="product-grid" id="accessories-grid">
+                <!-- Accessory products injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Cart Icon -->
+    <div class="floating-cart mobile-cart" id="mobile-cart-icon" title="Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count floating-cart-count" style="display: none;">0</span>
+    </div>
+
+    <!-- Modals -->
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal-content cart-modal-content">
+            <div class="modal-header">
+                <h2>Your Cart</h2>
+                <button class="close-btn" id="close-cart"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items injected here -->
+                <div class="empty-cart-message">Your cart is empty.</div>
+            </div>
+            <div class="cart-footer" style="flex-direction: column; align-items: stretch; gap: 1rem;">
+                <div class="promo-code-box">
+                    <input type="text" id="promo-code-input" placeholder="Promo code (e.g. SAVE10)">
+                    <button type="button" id="apply-promo-btn">Apply</button>
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-summary-row">
+                        <span>Subtotal:</span>
+                        <span id="cart-subtotal-price">$0.00</span>
+                    </div>
+                    <div class="cart-summary-row" id="cart-discount-row" style="display: none; color: var(--success);">
+                        <span>Discount (<span id="discount-percent">0</span>%):</span>
+                        <span id="cart-discount-amount">-$0.00</span>
+                    </div>
+                    <div class="cart-summary-row">
+                        <span>Tax (10%):</span>
+                        <span id="cart-tax-price">$0.00</span>
+                    </div>
+                    <div class="cart-summary-row total-row">
+                        <span>Total:</span>
+                        <span id="cart-total-price">$0.00</span>
+                    </div>
+                </div>
+                <button class="checkout-btn" id="checkout-btn" disabled>Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Modal -->
+    <div class="modal-overlay" id="orders-modal">
+        <div class="modal-content cart-modal-content">
+            <div class="modal-header">
+                <h2>Order History</h2>
+                <button class="close-btn" id="close-orders"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="orders-list">
+                <!-- Orders injected here -->
+                <div class="empty-cart-message">No orders found.</div>
+              
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-content auth-modal-content">
+            <div class="modal-header">
+                <h2 id="auth-title">Login</h2>
+                <button class="close-btn" id="close-auth"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="auth-form" class="auth-form" novalidate>
+                <div class="form-group" id="name-group" style="display: none;">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter your password" minlength="8"
+                        pattern="(?=.*\d)(?=.*[a-zA-Z]).{8,}"
+                        title="Must contain at least 8 characters, including a letter and a number">
+                </div>
+                <button type="submit" class="submit-btn" id="auth-submit">Login</button>
+                <div class="auth-switch">
+                    <span id="auth-switch-text">Don't have an account?</span>
+                    <a href="#" id="auth-switch-link">Sign up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Address Modal -->
+    <div class="modal-overlay" id="address-modal">
+        <div class="modal-content auth-modal-content">
+            <div class="modal-header">
+                <h2>Shipping Address</h2>
+                <button class="close-btn" id="close-address"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="address-form" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="address-name">Full Name</label>
+                    <input type="text" id="address-name" placeholder="John Doe" required minlength="3" pattern="^[a-zA-Z\s]+$" title="Name must contain only alphabetic letters and spaces">
+                </div>
+                <div class="form-group">
+                    <label for="address-line">Address</label>
+                    <input type="text" id="address-line" placeholder="123 Main St" required minlength="5">
+                </div>
+                <div class="form-row" style="display: flex; gap: 1rem;">
+                    <div class="form-group half" style="flex: 1;">
+                        <label for="address-city">City</label>
+                        <input type="text" id="address-city" placeholder="New York" required pattern="^[a-zA-Z\s]+$" title="City must contain only alphabetic letters and spaces">
+                    </div>
+                    <div class="form-group half" style="flex: 1;">
+                        <label for="address-zip">Zip Code</label>
+                        <input type="text" id="address-zip" placeholder="10001" required pattern="^[0-9A-Za-z\s\-]{3,10}$" title="Zip Code must be a valid postal code formatting">
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" id="address-submit">Continue to Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content auth-modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <button class="close-btn" id="close-checkout"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="payment-form" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="payment-method">Payment Method</label>
+                    <select id="payment-method" class="form-select" required>
+                        <option value="card">Credit / Debit Card</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="cod">Cash on Delivery</option>
+                    </select>
+                </div>
+
+                <div id="card-details">
+                    <div class="form-group">
+                        <label for="card-name">Name on Card</label>
+                        <input type="text" id="card-name" placeholder="John Doe" required minlength="3"
+                            pattern="^[a-zA-Z\s]+$" title="Name must contain only alphabetic letters and spaces">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000" required
+                            pattern="[\d\s]{16,19}"
+                            title="Card number must be 16 to 19 digits and contain no alphabetic text">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="card-exp">Expiry</label>
+                            <input type="text" id="card-exp" placeholder="MM/YY" required
+                                pattern="(0[1-9]|1[0-2])\/[0-9]{2}"
+                                title="Must be formatted as MM/YY and contain no alphabetic text">
+                        </div>
+                        <div class="form-group half">
+                            <label for="card-cvv">CVV</label>
+                            <input type="text" id="card-cvv" placeholder="123" required pattern="\d{3,4}"
+                                title="CVV must be 3 or 4 digits and contain no alphabetic text">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="paypal-details"
+                    style="display: none; text-align: center; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                    You will be redirected to PayPal to complete your purchase securely.
+                </div>
+
+                <div id="cod-details"
+                    style="display: none; text-align: center; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                    Pay with cash when your premium mobile gear is delivered.
+                </div>
+
+                <button type="submit" class="submit-btn" id="pay-btn">Place Order ($0.00)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content auth-modal-content success-content">
+            <i class="fas fa-check-circle success-ring" style="display: inline-flex;
+    margin-top: 1.9rem;"></i>
+            <h2>Order Placed Successfully!</h2>
+            <p>Your order <strong id="success-order-id"></strong> has been confirmed.</p>
+            <button class="submit-btn" id="close-success">Continue Shopping</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ShopSphere</h3>
+                <p>The premier destination for cutting-edge mobile technology and premium accessories.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#phones">Phones</a></li>
+                    <li><a href="#accessories">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ShopSphere. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
